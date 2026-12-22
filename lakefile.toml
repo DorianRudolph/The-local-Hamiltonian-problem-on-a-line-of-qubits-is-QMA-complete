@@ -1,0 +1,20 @@
+name = "qma1d"
+version = "0.1.0"
+keywords = ["quantum-complexity", "local-hamiltonian", "qma"]
+defaultTargets = ["QMA1D"]
+
+[leanOptions]
+pp.unicode.fun = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[require]]
+name = "cslib-frontier"
+git = "https://github.com/cslib-community/cslib-frontier.git"
+rev = "3edaa3ebf95cb6efbcf06b44c874b0aa74d90b6c"
+
+[[lean_lib]]
+name = "QMA1D"
