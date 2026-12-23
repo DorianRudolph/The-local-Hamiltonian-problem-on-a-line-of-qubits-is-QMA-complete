@@ -1,28 +1,28 @@
 # The Local Hamiltonian Problem on a Line of Qubits is QMA-Complete
 
-Lean 4 formalization of $\mathrm{QMA}$-completeness for the 2-local Hamiltonian problem on an open 1D chain of qubits, formalized in `cslib-frontier` (`PromiseQMA (2/3) (1/3)` under deterministic polynomial-time many-one reductions).
+Lean 4 formalization of $`\mathrm{QMA}`$-completeness for the 2-local Hamiltonian problem on an open 1D chain of qubits, formalized in `cslib-frontier` (`PromiseQMA (2/3) (1/3)` under deterministic polynomial-time many-one reductions).
 
-On an open chain of $n$ qubits with Pauli operators $X_j, Y_j, Z_j$ on site $j \in \{0, \dots, n-1\}$, consider the nearest-neighbor XYZ-plus-fields Hamiltonian
+On an open chain of $`n`$ qubits with Pauli operators $`X_j, Y_j, Z_j`$ on site $`j \in \{0, \dots, n-1\}`$, consider the nearest-neighbor XYZ-plus-fields Hamiltonian
 
-$$
+```math
 H(J, h) = \sum_{j=0}^{n-2} \bigl(J_j^X X_j X_{j+1} + J_j^Y Y_j Y_{j+1} + J_j^Z Z_j Z_{j+1}\bigr) + \sum_{j=0}^{n-1} \bigl(h_j^X X_j + h_j^Y Y_j + h_j^Z Z_j\bigr).
-$$
+```
 
 ## Main Theorems
 
 > **Theorem 1 (Part I — Polynomial-Strength Nearest-Neighbor XYZ Chain).**
-> Given rational nearest-neighbor couplings $J_j \in \mathbb{Q}^3$, rational local fields $h_j \in \mathbb{Q}^3$, thresholds $a, b \in \mathbb{Q}$, and a unary parameter $k \in \mathbb{N}_{>0}$ satisfying $|J_j^\alpha|, |h_j^\alpha| \le k$ for all $\alpha \in \{X, Y, Z\}$ and $b - a \ge 1/k$, deciding whether $\lambda_{\min}(H(J, h)) \le a$ or $\lambda_{\min}(H(J, h)) \ge b$ is $\mathrm{QMA}$-complete.
+> Given rational nearest-neighbor couplings $`J_j \in ℚ^3`$, rational local fields $`h_j \in ℚ^3`$, thresholds $`a, b \in ℚ`$, and a unary parameter $`k \in ℕ_{\gt 0}`$ satisfying $`|J_j^\alpha|, |h_j^\alpha| \le k`$ for all $`\alpha \in \{X, Y, Z\}`$ and $`b - a \ge 1/k`$, deciding whether $`\lambda_{\min}(H(J, h)) \le a`$ or $`\lambda_{\min}(H(J, h)) \ge b`$ is $`\mathrm{QMA}`$-complete.
 
 > **Theorem 2 (Part II — Fixed Period-13 Ferromagnetic Exchange with Constant-Strength Local Fields).**
-> Fix the repeating period-13 ferromagnetic exchange pattern on bond $(j, j+1)$, determined by $j \bmod 13$:
+> Fix the repeating period-13 ferromagnetic exchange pattern on bond $`(j, j+1)`$, determined by $`j \bmod 13`$:
 >
-> $$
+> ```math
 > (XYZ,\; XYZ,\; Z,\; XYZ,\; XZ,\; XYZ,\; XY,\; XYZ,\; YZ,\; XYZ,\; XZ,\; XYZ,\; X),
-> $$
+> ```
 >
-> where each listed Pauli label sets the corresponding nearest-neighbor coupling(s) to $-1$ and all unlisted couplings to $0$ (e.g. $XZ$ means $-X_j X_{j+1} - Z_j Z_{j+1}$), giving $H_{\mathrm{fix}}(h)$.
-> Given rational local fields $h_j \in \mathbb{Q}^3$ of constant strength $\lVert h_j \rVert_2 < 2$ (i.e. $(h_j^X)^2 + (h_j^Y)^2 + (h_j^Z)^2 < 4$), thresholds $a, b \in \mathbb{Q}$, and a unary inverse-gap parameter $k \in \mathbb{N}_{>0}$ with $b - a \ge 1/k$, deciding whether $\lambda_{\min}(H_{\mathrm{fix}}(h)) \le a$ or $\lambda_{\min}(H_{\mathrm{fix}}(h)) \ge b$ is $\mathrm{QMA}$-complete.
-> Moreover, for every `PromiseQMA (2/3) (1/3)` problem there is a polynomial-time many-one reduction whose output chain length $n$ and every local field component other than the single-qubit $Z$ fields $h_j^Z$ on sites $j \equiv 0 \pmod{13}$ depend only on the input length.
+> where each listed Pauli label sets the corresponding nearest-neighbor coupling(s) to $`-1`$ and all unlisted couplings to $`0`$ (e.g. $`XZ`$ means $`-X_j X_{j+1} - Z_j Z_{j+1}`$), giving $`H_{\mathrm{fix}}(h)`$.
+> Given rational local fields $`h_j \in ℚ^3`$ of constant strength $`\lVert h_j \rVert_2 \lt 2`$ (i.e. $`(h_j^X)^2 + (h_j^Y)^2 + (h_j^Z)^2 \lt 4`$), thresholds $`a, b \in ℚ`$, and a unary inverse-gap parameter $`k \in ℕ_{\gt 0}`$ with $`b - a \ge 1/k`$, deciding whether $`\lambda_{\min}(H_{\mathrm{fix}}(h)) \le a`$ or $`\lambda_{\min}(H_{\mathrm{fix}}(h)) \ge b`$ is $`\mathrm{QMA}`$-complete.
+> Moreover, for every `PromiseQMA (2/3) (1/3)` problem there is a polynomial-time many-one reduction whose output chain length $`n`$ and every local field component other than the single-qubit $`Z`$ fields $`h_j^Z`$ on sites $`j \equiv 0 \pmod{13}`$ depend only on the input length.
 
 ## Where to Find It in Lean
 
